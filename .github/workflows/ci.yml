@@ -1,15 +1,9 @@
 
-name: CI Pipeline 
+name: CI Pipeline
 
 on:
   push:
-    branches:
-      - main
-
   pull_request:
-    branches:
-      - main
-
   workflow_dispatch:
 
 permissions:
@@ -20,14 +14,15 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Say hello
+      - name: Display trigger information
         run: |
-          echo "Hello from GitHub Actions!"
           echo "Event: ${{ github.event_name }}"
           echo "Branch: ${{ github.ref_name }}"
+          echo "Commit: ${{ github.sha }}"
+          echo "Actor: ${{ github.actor }}"
+
+      - name: Checkout
+        uses: actions/checkout@v4
 
       - name: List files
         run: ls -la
