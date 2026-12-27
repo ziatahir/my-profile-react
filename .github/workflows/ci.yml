@@ -1,5 +1,5 @@
 
-name: CI Pipeline
+name: CI Pipeline 3
 
 on:
   push:
