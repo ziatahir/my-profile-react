@@ -1,0 +1,26 @@
+name: Basic CI Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch: # Allows manual runs from the GitHub UI
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v7
+
+      - name: Say hello
+        run: echo "Hello from GitHub Actions! Event: ${{ github.event_name }}"
+
+      - name: List files in repository
+        run: ls -la
